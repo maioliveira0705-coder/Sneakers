@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>O'store Sneakers | Oficial</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-black: #070709;
+      --bg-card: #111114;
+      --bg-elevated: #18181c;
+      --accent-white: #ffffff;
+      --accent-hover: #e4e4e7;
+      --text-white: #ffffff;
+      --text-gray: #8e8e98;
+      --border-color: #242429;
+      --success-green: #10b981;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Montserrat', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-black);
+      color: var(--text-white);
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: rgba(7, 7, 9, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 18px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 900;
+      letter-spacing: 3px;
+      color: var(--text-white);
+      cursor: pointer;
+    }
+
+    .logo span {
+      font-weight: 400;
+      color: var(--text-gray);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    #search-input {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-white);
+      padding: 10px 16px;
+      border-radius: 6px;
+      outline: none;
+      width: 210px;
+      font-size: 0.85rem;
+      transition: border-color 0.2s;
+    }
+
+    #search-input:focus {
+      border-color: var(--accent-white);
+    }
+
+    .cart-btn {
+      background-color: var(--accent-white);
+      color: #000000;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+
+    .cart-btn:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .badge {
+      background-color: #000000;
+      color: var(--text-white);
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    /* Layout Principal */
+    .main-wrapper {
+      display: flex;
+      min-height: calc(100vh - 75px);
+    }
+
+    /* Aba Lateral (Sidebar) */
+    .sidebar {
+      width: 250px;
+      background-color: var(--bg-black);
+      border-right: 1px solid var(--border-color);
+      padding: 32px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .sidebar-header {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      color: var(--text-gray);
+      margin-bottom: 18px;
+      padding-left: 12px;
+    }
+
+    .brand-menu {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .brand-link {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: var(--text-gray);
+      padding: 12px 14px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .brand-link:hover {
+      background-color: var(--bg-card);
+      color: var(--text-white);
+    }
+
+    .brand-link.active {
+      background-color: var(--accent-white);
+      color: #000000;
+      font-weight: 800;
+    }
+
+    .sidebar-footer {
+      border-top: 1px solid var(--border-color);
+      padding-top: 20px;
+      font-size: 0.78rem;
+      color: var(--text-gray);
+      line-height: 1.5;
+    }
+
+    .sidebar-footer span {
+      display: block;
+      color: var(--text-white);
+      font-weight: 700;
+      margin-top: 4px;
+      letter-spacing: 0.5px;
+    }
+
+    /* Vitrine de Conteúdo */
+    .store-content {
+      flex: 1;
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* TELA INICIAL EXCLUSIVA */
+    .home-landing {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background-color: #0a0a0d;
+      background-image: 
+        radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(255, 255, 255, 0.04) 0%, transparent 45%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 64px 56px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-top {
+      max-width: 720px;
+      margin-bottom: 56px;
+    }
+
+    .hero-top .tag {
+      display: inline-block;
+      background-color: rgba(255, 255, 255, 0.05);
+      color: var(--text-white);
+      border: 1px solid #3f3f46;
+      padding: 7px 16px;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .hero-top h1 {
+      font-size: 4.2rem;
+      font-weight: 900;
+      margin: 24px 0 18px;
+      color: var(--text-white);
+      line-height: 0.98;
+      letter-spacing: -2px;
+      text-transform: uppercase;
+    }
+
+    .hero-top h1 span {
+      display: block;
+      background: linear-gradient(90deg, #ffffff 0%, #71717a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+
+    .hero-top p {
+      color: var(--text-gray);
+      line-height: 1.75;
+      font-size: 1.02rem;
+      margin-bottom: 36px;
+      max-width: 540px;
+    }
+
+    .hero-btn {
+      background-color: var(--accent-white);
+      color: #000000;
+      padding: 18px 36px;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.2s ease;
+    }
+
+    .hero-btn:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+
+    /* Pilares de Confiança (Sem numeração) */
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      padding-top: 40px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .trust-card {
+      background-color: rgba(17, 17, 20, 0.75);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .trust-card h3 {
+      font-size: 0.95rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-white);
+      margin-bottom: 8px;
+    }
+
+    .trust-card p {
+      font-size: 0.85rem;
+      color: var(--text-gray);
+      line-height: 1.6;
+    }
+
+    /* Seção do Catálogo */
+    .catalog-view {
+      display: none;
+    }
+
+    .catalog-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 28px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .catalog-header h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    #items-count {
+      color: var(--text-gray);
+      font-size: 0.85rem;
+    }
+
+    /* Cards de Produtos */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    .product-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.25s ease;
+    }
+
+    .product-card:hover {
+      border-color: #52525b;
+      transform: translateY(-4px);
+    }
+
+    .product-img-box {
+      background-color: #f4f4f5;
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .product-img-box img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      transition: transform 0.3s ease;
+    }
+
+    .product-card:hover .product-img-box img {
+      transform: scale(1.05);
+    }
+
+    .product-details {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .product-brand {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-gray);
+      letter-spacing: 2px;
+    }
+
+    .product-name {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin: 8px 0 12px;
+      color: var(--text-white);
+      line-height: 1.35;
+    }
+
+    .product-installments {
+      font-size: 0.75rem;
+      color: var(--text-gray);
+      margin-bottom: 4px;
+    }
+
+    .product-price {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--text-white);
+      margin-bottom: 18px;
+    }
+
+    .buy-btn {
+      background-color: var(--bg-elevated);
+      color: var(--text-white);
+      border: 1px solid var(--border-color);
+      padding: 12px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-top: auto;
+    }
+
+    .buy-btn:hover {
+      background-color: var(--accent-white);
+      color: #000000;
+      border-color: var(--accent-white);
+    }
+
+    .empty-brand-msg {
+      grid-column: 1 / -1;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 48px;
+      text-align: center;
+      border-radius: 10px;
+      color: var(--text-gray);
+    }
+
+    /* Gaveta do Carrinho */
+    .cart-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(4px);
+      justify-content: flex-end;
+      z-index: 200;
+    }
+
+    .cart-overlay.open {
+      display: flex;
+    }
+
+    .cart-drawer {
+      width: 400px;
+      max-width: 100%;
+      background-color: var(--bg-card);
+      border-left: 1px solid var(--border-color);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 24px;
+      padding-bottom: 80px;
+    }
+
+    .cart-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 16px;
+    }
+
+    .cart-top h3 {
+      font-weight: 800;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    .close-cart {
+      background: none;
+      border: none;
+      color: var(--text-white);
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+
+    .cart-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cart-item {
+      background-color: var(--bg-black);
+      border: 1px solid var(--border-color);
+      padding: 14px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cart-item-info strong {
+      font-size: 0.88rem;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .qty-btn {
+      background-color: var(--accent-white);
+      color: #000000;
+      border: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 4px;
+      font-weight: 900;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qty-btn.minus {
+      background-color: #27272a;
+      color: #ffffff;
+    }
+
+    .qty-btn.minus:hover {
+      background-color: #dc2626;
+    }
+
+    .qty-number {
+      font-weight: 700;
+      font-size: 0.9rem;
+      min-width: 18px;
+      text-align: center;
+    }
+
+    /* Área de Cupom */
+    .coupon-section {
+      background-color: var(--bg-black);
+      border: 1px solid var(--border-color);
+      padding: 14px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+
+    .coupon-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .coupon-input {
+      flex: 1;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-white);
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      outline: none;
+      text-transform: uppercase;
+    }
+
+    .coupon-input:focus {
+      border-color: var(--accent-white);
+    }
+
+    .coupon-btn {
+      background-color: #27272a;
+      color: white;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .coupon-btn:hover {
+      background-color: var(--accent-white);
+      color: #000000;
+    }
+
+    #coupon-msg {
+      font-size: 0.75rem;
+      margin-top: 6px;
+      display: none;
+    }
+
+    .cart-bottom {
+      border-top: 1px solid var(--border-color);
+      padding-top: 16px;
+    }
+
+    .cart-total-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+      color: var(--text-gray);
+    }
+
+    .cart-total-row.final {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--text-white);
+      margin-bottom: 16px;
+    }
+
+    .checkout-btn {
+      width: 100%;
+      background-color: var(--accent-white);
+      color: #000000;
+      border: none;
+      padding: 14px;
+      border-radius: 6px;
+      font-weight: 900;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .checkout-btn:hover {
+      background-color: var(--accent-hover);
+    }
+
+    /* Modal de Sucesso */
+    .success-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.88);
+      z-index: 300;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .success-modal.open {
+      display: flex;
+    }
+
+    .success-content {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 36px 30px;
+      border-radius: 16px;
+      text-align: center;
+      max-width: 380px;
+      width: 100%;
+    }
+
+    .success-check {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background-color: var(--accent-white);
+      color: #000000;
+      font-size: 1.5rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 18px;
+    }
+
+    .success-content h3 {
+      font-size: 1.25rem;
+      font-weight: 900;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .success-content p {
+      color: var(--text-gray);
+      font-size: 0.88rem;
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+
+    .success-close-btn {
+      background-color: var(--accent-white);
+      color: #000000;
+      border: none;
+      width: 100%;
+      padding: 14px;
+      border-radius: 6px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    /* Responsivo Mobile */
+    @media (max-width: 900px) {
+      .trust-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 14px 20px;
+      }
+      .main-wrapper {
+        flex-direction: column;
+      }
+      .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+        padding: 16px 20px;
+      }
+      .brand-menu {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 6px;
+      }
+      .brand-link {
+        white-space: nowrap;
+        width: auto;
+      }
+      .sidebar-footer {
+        display: none;
+      }
+      .store-content {
+        padding: 20px;
+      }
+      .home-landing {
+        padding: 36px 24px;
+      }
+      .hero-top h1 {
+        font-size: 2.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="logo" id="logo-home">O'STORE <span>SNEAKERS</span></div>
+    <div class="nav-actions">
+      <input type="text" id="search-input" placeholder="Buscar modelo...">
+      <button class="cart-btn" id="open-cart">
+        Carrinho <span class="badge" id="cart-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="main-wrapper">
+    <aside class="sidebar">
+      <div>
+        <div class="sidebar-header">NAVEGAÇÃO</div>
+        <ul class="brand-menu" id="brand-menu">
+          <li><button class="brand-link active" data-brand="inicio">Início</button></li>
+          <li><button class="brand-link" data-brand="todos">Todos os Modelos</button></li>
+          <li><button class="brand-link" data-brand="adidas">Adidas</button></li>
+          <li><button class="brand-link" data-brand="new balance">New Balance</button></li>
+          <li><button class="brand-link" data-brand="vans">Vans</button></li>
+          <li><button class="brand-link" data-brand="puma">Puma</button></li>
+          <li><button class="brand-link" data-brand="asics">Asics</button></li>
+          <li><button class="brand-link" data-brand="converse">Converse</button></li>
+        </ul>
+      </div>
+      <div class="sidebar-footer">
+        <p>Envio seguro para todo o Brasil</p>
+        <span>100% Originais & Garantidos</span>
+      </div>
+    </aside>
+
+    <main class="store-content">
+      <!-- TELA INICIAL EXCLUSIVA (Sem numeração nos cards de confiança) -->
+      <section class="home-landing" id="home-landing">
+        <div class="hero-top">
+          <span class="tag">LOJA OFICIAL</span>
+          <h1>O'STORE <span>SNEAKERS</span></h1>
+          <p>A O'store Sneakers nasceu para conectar você aos lançamentos mais disputados do mercado global. Trabalhamos com padrões rigorosos de procedência, garantindo exclusividade e confiança em cada pedido.</p>
+          <button class="hero-btn" id="explore-btn">Explorar Catálogo →</button>
+        </div>
+
+        <div class="trust-grid">
+          <div class="trust-card">
+            <h3>100% Originais</h3>
+            <p>Verificação rigorosa de autenticidade e garantia absoluta em todos os pares disponíveis.</p>
+          </div>
+          <div class="trust-card">
+            <h3>Envio Seguro</h3>
+            <p>Despacho protegido com código de rastreamento completo para todo o território nacional.</p>
+          </div>
+          <div class="trust-card">
+            <h3>Atendimento VIP</h3>
+            <p>Acompanhamento dedicado antes, depois e durante a sua compra com nossa equipe.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- VITRINE DE TÊNIS -->
+      <section class="catalog-view" id="catalog-view">
+        <div class="catalog-header">
+          <h2 id="category-title">Todos os Modelos</h2>
+          <span id="items-count">0 produtos</span>
+        </div>
+
+        <div class="products-grid" id="products-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Gaveta do Carrinho -->
+  <div class="cart-overlay" id="cart-overlay">
+    <div class="cart-drawer">
+      <div class="cart-top">
+        <h3>Seu Carrinho</h3>
+        <button id="close-cart" class="close-cart">✕</button>
+      </div>
+      
+      <div class="cart-body" id="cart-items">
+        <p class="empty-cart" style="color: var(--text-gray); text-align: center; margin-top: 40px;">Nenhum sneaker adicionado ainda.</p>
+      </div>
+
+      <!-- Cupom de Desconto -->
+      <div class="coupon-section">
+        <div class="coupon-row">
+          <input type="text" id="coupon-input" class="coupon-input" placeholder="Cupom (ex: SNEAKER10)">
+          <button class="coupon-btn" id="apply-coupon">Aplicar</button>
+        </div>
+        <div id="coupon-msg"></div>
+      </div>
+
+      <div class="cart-bottom">
+        <div class="cart-total-row">
+          <span>Subtotal:</span>
+          <span id="cart-subtotal">R$ 0,00</span>
+        </div>
+        <div class="cart-total-row" id="discount-row" style="display: none; color: var(--success-green);">
+          <span>Desconto:</span>
+          <span id="cart-discount">- R$ 0,00</span>
+        </div>
+        <div class="cart-total-row final">
+          <span>Total:</span>
+          <strong id="cart-total">R$ 0,00</strong>
+        </div>
+        <button class="checkout-btn" id="checkout-btn">Finalizar Pedido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Sucesso -->
+  <div class="success-modal" id="success-modal">
+    <div class="success-content">
+      <div class="success-check">✓</div>
+      <h3>Pedido Realizado</h3>
+      <p>Seu pedido foi registrado com sucesso na O'store Sneakers. Nossa equipe entrará em contato para finalizar a entrega.</p>
+      <button class="success-close-btn" id="close-success-modal">Continuar Comprando</button>
+    </div>
+  </div>
+
+  <script>
+    const products = [
+      {
+        id: 1,
+        brand: "adidas",
+        name: "Adidas Campus 00s (Modelo Exemplo)",
+        price: 699.90,
+        image: "https://images.unsplash.com/photo-1587563871167-1ee9c731aefb?auto=format&fit=crop&w=500&q=80"
+      },
+      {
+        id: 2,
+        brand: "new balance",
+        name: "New Balance 550 (Modelo Exemplo)",
+        price: 899.90,
+        image: "https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=500&q=80"
+      }
+    ];
+
+    let cart = [];
+    let currentBrand = "inicio";
+    let discountPercentage = 0;
+
+    const homeLanding = document.getElementById("home-landing");
+    const catalogView = document.getElementById("catalog-view");
+    const productsGrid = document.getElementById("products-grid");
+    const brandLinks = document.querySelectorAll(".brand-link");
+    const categoryTitle = document.getElementById("category-title");
+    const itemsCount = document.getElementById("items-count");
+    const searchInput = document.getElementById("search-input");
+    const successModal = document.getElementById("success-modal");
+
+    function renderStore() {
+      const searchTerm = searchInput.value.toLowerCase();
+
+      if (currentBrand === "inicio" && searchTerm === "") {
+        homeLanding.style.display = "flex";
+        catalogView.style.display = "none";
+        return;
+      }
+
+      homeLanding.style.display = "none";
+      catalogView.style.display = "block";
+      
+      const filtered = products.filter(item => {
+        const matchesBrand = (currentBrand === "todos" || currentBrand === "inicio") || item.brand === currentBrand;
+        const matchesSearch = item.name.toLowerCase().includes(searchTerm);
+        return matchesBrand && matchesSearch;
+      });
+
+      if (searchTerm !== "" && currentBrand === "inicio") {
+        categoryTitle.textContent = "Resultados da Busca";
+      }
+
+      itemsCount.textContent = `${filtered.length} ${filtered.length === 1 ? 'produto' : 'produtos'}`;
+      productsGrid.innerHTML = "";
+
+      if (filtered.length === 0) {
+        productsGrid.innerHTML = `
+          <div class="empty-brand-msg">
+            <h3>Em breve novos modelos de ${currentBrand.toUpperCase()}</h3>
+            <p>Estamos atualizando o estoque exclusivo desta marca.</p>
+          </div>
+        `;
+        return;
+      }
+
+      filtered.forEach(item => {
+        const installmentPrice = (item.price / 10).toFixed(2).replace(".", ",");
+        const card = document.createElement("div");
+        card.className = "product-card";
+        card.innerHTML = `
+          <div class="product-img-box">
+            <img src="${item.image}" alt="${item.name}">
+          </div>
+          <div class="product-details">
+            <span class="product-brand">${item.brand}</span>
+            <h3 class="product-name">${item.name}</h3>
+            <div class="product-installments">ou 10x de R$ ${installmentPrice} sem juros</div>
+            <div class="product-price">R$ ${item.price.toFixed(2).replace(".", ",")}</div>
+            <button class="buy-btn" onclick="addToCart(${item.id})">Adicionar ao Carrinho</button>
+          </div>
+        `;
+        productsGrid.appendChild(card);
+      });
+    }
+
+    brandLinks.forEach(btn => {
+      btn.addEventListener("click", () => {
+        brandLinks.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        currentBrand = btn.getAttribute("data-brand");
+        categoryTitle.textContent = btn.textContent;
+        searchInput.value = "";
+        renderStore();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    document.getElementById("explore-btn").addEventListener("click", () => {
+      brandLinks.forEach(b => b.classList.remove("active"));
+      const todosBtn = document.querySelector('[data-brand="todos"]');
+      todosBtn.classList.add("active");
+      currentBrand = "todos";
+      categoryTitle.textContent = "Todos os Modelos";
+      renderStore();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("logo-home").addEventListener("click", () => {
+      brandLinks.forEach(b => b.classList.remove("active"));
+      brandLinks[0].classList.add("active");
+      currentBrand = "inicio";
+      searchInput.value = "";
+      renderStore();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    searchInput.addEventListener("input", renderStore);
+
+    function addToCart(id) {
+      const existingItem = cart.find(item => item.id === id);
+      if (existingItem) {
+        existingItem.quantity += 1;
+      } else {
+        const product = products.find(p => p.id === id);
+        if (product) {
+          cart.push({ ...product, quantity: 1 });
+        }
+      }
+      updateCartUI();
+    }
+
+    function changeQuantity(id, delta) {
+      const itemIndex = cart.findIndex(item => item.id === id);
+      if (itemIndex !== -1) {
+        cart[itemIndex].quantity += delta;
+        if (cart[itemIndex].quantity <= 0) {
+          cart.splice(itemIndex, 1);
+        }
+        updateCartUI();
+      }
+    }
+
+    function updateCartUI() {
+      const cartCount = document.getElementById("cart-count");
+      const cartItems = document.getElementById("cart-items");
+      const cartSubtotal = document.getElementById("cart-subtotal");
+      const cartTotal = document.getElementById("cart-total");
+      const discountRow = document.getElementById("discount-row");
+      const cartDiscount = document.getElementById("cart-discount");
+
+      const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+      cartCount.textContent = totalItems;
+
+      if (cart.length === 0) {
+        cartItems.innerHTML = `<p class="empty-cart" style="color: var(--text-gray); text-align: center; margin-top: 40px;">Nenhum sneaker adicionado ainda.</p>`;
+        cartSubtotal.textContent = "R$ 0,00";
+        cartTotal.textContent = "R$ 0,00";
+        discountRow.style.display = "none";
+        discountPercentage = 0;
+        return;
+      }
+
+      cartItems.innerHTML = "";
+      let subtotal = 0;
+
+      cart.forEach(item => {
+        subtotal += item.price * item.quantity;
+        const row = document.createElement("div");
+        row.className = "cart-item";
+        row.innerHTML = `
+          <div class="cart-item-info">
+            <strong>${item.name}</strong>
+            <small style="color: var(--text-gray);">R$ ${(item.price * item.quantity).toFixed(2).replace(".", ",")}</small>
+          </div>
+          <div class="qty-controls">
+            <button class="qty-btn minus" onclick="changeQuantity(${item.id}, -1)">-</button>
+            <span class="qty-number">${item.quantity}</span>
+            <button class="qty-btn" onclick="changeQuantity(${item.id}, 1)">+</button>
+          </div>
+        `;
+        cartItems.appendChild(row);
+      });
+
+      const discountValue = subtotal * discountPercentage;
+      const finalTotal = subtotal - discountValue;
+
+      cartSubtotal.textContent = `R$ ${subtotal.toFixed(2).replace(".", ",")}`;
+      
+      if (discountPercentage > 0) {
+        discountRow.style.display = "flex";
+        cartDiscount.textContent = `- R$ ${discountValue.toFixed(2).replace(".", ",")}`;
+      } else {
+        discountRow.style.display = "none";
+      }
+
+      cartTotal.textContent = `R$ ${finalTotal.toFixed(2).replace(".", ",")}`;
+    }
+
+    document.getElementById("apply-coupon").addEventListener("click", () => {
+      const code = document.getElementById("coupon-input").value.trim().toUpperCase();
+      const msg = document.getElementById("coupon-msg");
+      
+      msg.style.display = "block";
+
+      if (code === "SNEAKER10") {
+        discountPercentage = 0.10;
+        msg.style.color = "var(--success-green)";
+        msg.textContent = "✓ Cupom SNEAKER10 aplicado (10% OFF)!";
+        updateCartUI();
+      } else {
+        discountPercentage = 0;
+        msg.style.color = "#dc2626";
+        msg.textContent = "✕ Cupom inválido ou expirado.";
+        updateCartUI();
+      }
+    });
+
+    const cartOverlay = document.getElementById("cart-overlay");
+    document.getElementById("open-cart").addEventListener("click", () => cartOverlay.classList.add("open"));
+    document.getElementById("close-cart").addEventListener("click", () => cartOverlay.classList.remove("open"));
+
+    // Mensagem amigável caso clique em finalizar com o carrinho vazio
+    document.getElementById("checkout-btn").addEventListener("click", () => {
+      if (cart.length === 0) {
+        alert("Ops! Seu carrinho está vazio. Adicione pelo menos um sneaker para continuar com o pedido.");
+      } else {
+        cart = [];
+        discountPercentage = 0;
+        document.getElementById("coupon-input").value = "";
+        document.getElementById("coupon-msg").style.display = "none";
+        updateCartUI();
+        cartOverlay.classList.remove("open");
+        successModal.classList.add("open");
+      }
+    });
+
+    document.getElementById("close-success-modal").addEventListener("click", () => {
+      successModal.classList.remove("open");
+    });
+
+    renderStore();
+  </script>
+</body>
+</html>
